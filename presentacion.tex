@@ -1,0 +1,637 @@
+% ============================================================
+%  Presentación Beamer — Sistemas Dinámicos Complejos Discretos
+%  Introducción a Funciones de Variable Compleja
+%  Compilar con:  pdflatex -shell-escape presentacion.tex (×2)
+% ============================================================
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+% ── Tema ────────────────────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{whale}          % azul profundo Madrid
+\useinnertheme{rounded}
+\setbeamercovered{transparent=15}
+\setbeamertemplate{navigation symbols}{}
+
+% ── Color de acento personalizado ───────────────────────────
+\definecolor{accent}{RGB}{220,38,38}      % rojo vivo
+\definecolor{accentblue}{RGB}{37,99,235}  % azul vivo
+\definecolor{accentgreen}{RGB}{22,163,74} % verde
+\definecolor{darkgray}{RGB}{55,65,81}
+\definecolor{lightbg}{RGB}{243,244,246}
+\definecolor{warningbg}{RGB}{254,243,199}
+
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{structure}{fg=accentblue}
+
+% ── Paquetes ─────────────────────────────────────────────────
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fontawesome5}
+\usepackage{microtype}
+\usepackage{caption}
+
+\graphicspath{{figures/}}
+
+% ── Estilo listings (código Python) ─────────────────────────
+\lstdefinestyle{pycode}{
+  language=Python,
+  basicstyle=\ttfamily\fontsize{6.5}{8}\selectfont,
+  keywordstyle=\color{accentblue}\bfseries,
+  stringstyle=\color{accentgreen},
+  commentstyle=\color{darkgray}\itshape,
+  numberstyle=\tiny\color{darkgray},
+  numbers=left, stepnumber=1, numbersep=4pt,
+  backgroundcolor=\color{lightbg},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single, framerule=0.4pt, rulecolor=\color{darkgray!40},
+  tabsize=4, captionpos=b,
+  morekeywords={True,False,None,import,from,as,def,return,for,in,range,if,else},
+}
+
+% ── Cajas de resumen ────────────────────────────────────────
+\tcbuselibrary{skins, breakable}
+\newtcolorbox{ideabox}[1][]{
+  colback=accentblue!8, colframe=accentblue,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=1pt, arc=4pt, left=4pt, right=4pt, top=3pt, bottom=3pt
+}
+\newtcolorbox{alertbox}[1][]{
+  colback=accent!8, colframe=accent,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=1pt, arc=4pt, left=4pt, right=4pt, top=3pt, bottom=3pt
+}
+\newtcolorbox{successbox}[1][]{
+  colback=accentgreen!8, colframe=accentgreen,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=1pt, arc=4pt, left=4pt, right=4pt, top=3pt, bottom=3pt
+}
+\newtcolorbox{pendingbox}{
+  colback=warningbg, colframe=orange!80!black,
+  fonttitle=\bfseries\large\centering,
+  title={⚠\ CONTENIDO PENDIENTE},
+  boxrule=2pt, arc=6pt
+}
+
+% ── Portada personalizada ────────────────────────────────────
+\title[Sistemas Dinámicos Complejos Discretos]{\textbf{Sistemas Dinámicos Complejos Discretos}}
+\subtitle{Introducción a Funciones de Variable Compleja}
+\author[Personas 1, 2, 3, 4]{
+  \textbf{Persona 1} — Historia y fundamentos \and
+  \textbf{Persona 2} — Caos y bifurcaciones \and
+  \textbf{Persona 3} — Conjuntos de Julia y Mandelbrot \and
+  \textbf{Persona 4} — Aplicaciones reales
+}
+\institute[Universidad]{Departamento de Matemáticas y Física}
+\date{2026}
+
+% ════════════════════════════════════════════════════════════
+\begin{document}
+% ════════════════════════════════════════════════════════════
+
+% ── Portada ─────────────────────────────────────────────────
+{
+\setbeamertemplate{headline}{}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+}
+
+% ── Tabla de contenido ──────────────────────────────────────
+\begin{frame}{Contenido de la presentación}
+  \tableofcontents
+\end{frame}
+
+% ════════════════════════════════════════════════════════════
+%  SECCIÓN 1 — PERSONA 1  (PLACEHOLDER)
+% ════════════════════════════════════════════════════════════
+\section{Historia y Fundamentos}
+
+\begin{frame}{Historia y Fundamentos}
+  \begin{pendingbox}
+    \vspace{0.6cm}
+    \begin{center}
+      {\Large \faIcon{user}\quad \textbf{CONTENIDO PERSONA 1 — PENDIENTE}}\\[0.4cm]
+      {\normalsize Historia y fundamentos de los sistemas dinámicos complejos discretos}\\[0.3cm]
+      \textit{Pegar aquí las slides de la Persona 1 cuando estén listas.}
+    \end{center}
+    \vspace{0.4cm}
+  \end{pendingbox}
+\end{frame}
+
+\begin{frame}{Historia y Fundamentos — (cont.)}
+  \begin{pendingbox}
+    \vspace{0.6cm}
+    \begin{center}
+      {\Large \faIcon{user}\quad \textbf{CONTENIDO PERSONA 1 — PENDIENTE}}\\[0.4cm]
+      {\normalsize Slide adicional — Historia y Fundamentos}\\[0.3cm]
+      \textit{Pegar aquí el contenido cuando esté listo.}
+    \end{center}
+    \vspace{0.4cm}
+  \end{pendingbox}
+\end{frame}
+
+% ════════════════════════════════════════════════════════════
+%  SECCIÓN 2 — PERSONA 2  (PLACEHOLDER)
+% ════════════════════════════════════════════════════════════
+\section{Caos y Bifurcaciones}
+
+\begin{frame}{Caos y Bifurcaciones}
+  \begin{pendingbox}
+    \vspace{0.6cm}
+    \begin{center}
+      {\Large \faIcon{user}\quad \textbf{CONTENIDO PERSONA 2 — PENDIENTE}}\\[0.4cm]
+      {\normalsize Caos determinista y teoría de bifurcaciones}\\[0.3cm]
+      \textit{Pegar aquí las slides de la Persona 2 cuando estén listas.}
+    \end{center}
+    \vspace{0.4cm}
+  \end{pendingbox}
+\end{frame}
+
+\begin{frame}{Caos y Bifurcaciones — (cont.)}
+  \begin{pendingbox}
+    \vspace{0.6cm}
+    \begin{center}
+      {\Large \faIcon{user}\quad \textbf{CONTENIDO PERSONA 2 — PENDIENTE}}\\[0.4cm]
+      {\normalsize Slide adicional — Caos y Bifurcaciones}\\[0.3cm]
+      \textit{Pegar aquí el contenido cuando esté listo.}
+    \end{center}
+    \vspace{0.4cm}
+  \end{pendingbox}
+\end{frame}
+
+% ════════════════════════════════════════════════════════════
+%  SECCIÓN 3 — PERSONA 3  (PLACEHOLDER)
+% ════════════════════════════════════════════════════════════
+\section{Conjuntos de Julia y Mandelbrot}
+
+\begin{frame}{Conjuntos de Julia y Mandelbrot}
+  \begin{pendingbox}
+    \vspace{0.6cm}
+    \begin{center}
+      {\Large \faIcon{user}\quad \textbf{CONTENIDO PERSONA 3 — PENDIENTE}}\\[0.4cm]
+      {\normalsize Geometría fractal: conjuntos de Julia y Mandelbrot}\\[0.3cm]
+      \textit{Pegar aquí las slides de la Persona 3 cuando estén listas.}
+    \end{center}
+    \vspace{0.4cm}
+  \end{pendingbox}
+\end{frame}
+
+\begin{frame}{Conjuntos de Julia y Mandelbrot — (cont.)}
+  \begin{pendingbox}
+    \vspace{0.6cm}
+    \begin{center}
+      {\Large \faIcon{user}\quad \textbf{CONTENIDO PERSONA 3 — PENDIENTE}}\\[0.4cm]
+      {\normalsize Slide adicional — Julia y Mandelbrot}\\[0.3cm]
+      \textit{Pegar aquí el contenido cuando esté listo.}
+    \end{center}
+    \vspace{0.4cm}
+  \end{pendingbox}
+\end{frame}
+
+% ════════════════════════════════════════════════════════════
+%  SECCIÓN 4 — PERSONA 4:  APLICACIONES REALES
+% ════════════════════════════════════════════════════════════
+\section{Aplicaciones Reales}
+
+% ── Slide de entrada de la sección ──────────────────────────
+\begin{frame}
+  \begin{center}
+    {\usebeamercolor[fg]{structure}\Huge\bfseries Aplicaciones Reales}\\[0.5cm]
+    {\Large de los Sistemas Dinámicos Complejos Discretos}\\[1cm]
+    \begin{tabular}{ccccc}
+      \faIcon{virus}         & \faIcon{chart-line}     & \faIcon{brain}          & \faIcon{lock}           & \faIcon{bolt}           \\[3pt]
+      \textbf{Epidemias}     & \textbf{Finanzas}       & \textbf{Machine}        & \textbf{Criptografía}   & \textbf{Ingeniería}     \\
+                             &                         & \textbf{Learning}       &                         & \textbf{Eléctrica}      \\
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+% ══════════════════════════════════════════
+% BLOQUE 1 — EPIDEMIAS
+% ══════════════════════════════════════════
+\subsection{Epidemias y el Mapa Logístico}
+
+\begin{frame}{Epidemias: el mapa logístico como modelo de contagio}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{ideabox}[El modelo base]
+        \small
+        $$x_{n+1} = r\,x_n(1-x_n)$$
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item $x_n$: fracción infectada en el período $n$
+          \item $r = R_0$: \textbf{tasa básica de reproducción}
+                (personas que contagia un infectado)
+          \item $(1-x_n)$: \textbf{susceptibles restantes}
+        \end{itemize}
+      \end{ideabox}
+      \vspace{3pt}
+      \begin{alertbox}[Comportamiento según $R_0$]
+        \small
+        \begin{tabular}{@{}ll@{}}
+          $R_0 < 1$ & epidemia se extingue \\
+          $R_0 = 1$ & punto crítico \\
+          $1 < R_0 < 3$ & endemia estable \\
+          $R_0 > 3$ & oscilaciones, caos \\
+        \end{tabular}
+      \end{alertbox}
+
+    \column{0.58\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{logistic_map}\\
+        \tiny Mapa logístico con distintos valores de $r=R_0$.
+        Cada gráfica es una dinámica de contagio diferente.
+      \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Epidemias: COVID-19 y el número reproductivo $R_0$}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{alertbox}[$R_0$ del COVID-19]
+        \small
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item Cepa original (Wuhan): $R_0 \approx 2.5$
+          \item Variante Delta: $R_0 \approx 5$
+          \item Variante Ómicron: $R_0 \approx 8{-}15$
+        \end{itemize}
+      \end{alertbox}
+      \vspace{3pt}
+      \begin{ideabox}[¿Por qué es explosivo?]
+        \small
+        Con $R_0 = 3$ el sistema \textbf{oscila sin estabilizarse}
+        — exactamente las oleadas pandémicas.\\[3pt]
+        Con $R_0 < 1$ converge a \textbf{cero infectados}
+        (punto fijo estable).
+      \end{ideabox}
+      \vspace{3pt}
+      \footnotesize\textcolor{darkgray}{Una sola ecuación captura
+      la esencia del contagio.}
+
+    \column{0.58\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{covid_r0}\\
+        \tiny Arriba: casos globales 2020–2021.
+        Abajo: $R_0$ estimado — cuando cruza 1 la tendencia se invierte.
+      \end{center}
+  \end{columns}
+\end{frame}
+
+% ══════════════════════════════════════════
+% BLOQUE 2 — FINANZAS
+% ══════════════════════════════════════════
+\subsection{Finanzas y Caos de Mercado}
+
+\begin{frame}{Finanzas: los mercados como sistemas caóticos}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{alertbox}[¿Por qué fallaron los modelos en 2008?]
+        \small
+        Los modelos clásicos asumen \textbf{distribución gaussiana}.\\[3pt]
+        Pero los mercados tienen \textbf{colas gruesas}:
+        los crashes ocurren \emph{mucho más}
+        de lo que predice la gaussiana.
+      \end{alertbox}
+      \vspace{3pt}
+      \begin{ideabox}[La realidad caótica]
+        \small
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item Millones de agentes con retroalimentación
+          \item Sensibilidad a condiciones iniciales
+          \item Sin ``punto de equilibrio'' fijo
+          \item Perturbaciones pequeñas → cascadas globales
+        \end{itemize}
+      \end{ideabox}
+
+    \column{0.58\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{sp500_2008}\\
+        \tiny S\&P 500: crash 2008 (–56\% en 17 meses).
+        Derecha: cola gruesa real vs.\ campana gaussiana.
+        Los modelos lineales \emph{no vieron venir} la caída.
+      \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Finanzas: el VIX — termómetro del caos}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{ideabox}[¿Qué es el VIX?]
+        \small
+        El \textbf{Índice de Volatilidad} (VIX) mide qué tan
+        \emph{errático} es el mercado en tiempo real.\\[2pt]
+        \begin{tabular}{@{}ll@{}}
+          VIX $<$ 20 & mercado estable \\
+          VIX $>$ 30 & incertidumbre alta \\
+          VIX $>$ 60 & pánico / crisis \\
+        \end{tabular}
+      \end{ideabox}
+      \vspace{3pt}
+      \begin{alertbox}[Analogía con el mapa logístico]
+        \small
+        \begin{tabular}{@{}ll@{}}
+          \textbf{Logístico} & \textbf{Mercado} \\
+          \midrule
+          $r$ pequeño & VIX bajo \\
+          $r$ crece   & VIX sube \\
+          $r>3.57$    & VIX $>$ 60 \\
+        \end{tabular}\\[3pt]
+        El VIX \emph{es} el parámetro $r$ del mercado.
+      \end{alertbox}
+
+    \column{0.58\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{vix}\\
+        \tiny VIX durante la crisis 2008 (máx.\ 80) y durante COVID-19 (máx.\ 82).
+        Ambos picos coinciden con el colapso del S\&P~500.
+      \end{center}
+  \end{columns}
+\end{frame}
+
+% ══════════════════════════════════════════
+% BLOQUE 3 — MACHINE LEARNING
+% ══════════════════════════════════════════
+\subsection{Machine Learning}
+
+\begin{frame}{Machine Learning: una red neuronal es un sistema dinámico}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{ideabox}[Sin jerga: ¿qué es una red neuronal?]
+        \small Una red neuronal aprende \emph{repitiendo}:
+        \begin{enumerate}\setlength\itemsep{1pt}
+          \item Toma los datos de entrada
+          \item Hace una predicción (al principio, mala)
+          \item Mide el \textbf{error} $E_n$
+          \item \textbf{Ajusta} sus parámetros un poco
+          \item Vuelve al paso 1
+        \end{enumerate}
+        \smallskip
+        \small Cada vuelta completa = \textbf{época} (\textit{epoch}).
+      \end{ideabox}
+      \vspace{3pt}
+      \begin{successbox}[Conexión con sistemas dinámicos]
+        \small
+        $\mathbf{w}_{n+1} = \mathbf{w}_n - \eta\,\nabla E(\mathbf{w}_n)$\\[2pt]
+        Mapa iterado exacto.
+        Converge $\Leftrightarrow$ llega a un \textbf{punto fijo}.
+      \end{successbox}
+
+    \column{0.58\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{nn_cycle}\\
+        \tiny El ciclo de entrenamiento: cada flecha es un paso del mapa.
+        El sistema converge cuando $E_n \approx 0$.
+      \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Machine Learning: el learning rate es el parámetro crítico}
+  \begin{columns}[T]
+    \column{0.36\textwidth}
+      \begin{alertbox}[El parámetro $\eta$ (learning rate)]
+        \small
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textcolor{accentblue}{\textbf{$\eta$ muy pequeño:}}
+                converge, pero muy lento
+          \item \textcolor{accentgreen}{\textbf{$\eta$ óptimo:}}
+                rápido y suave
+          \item \textcolor{accent}{\textbf{$\eta$ muy grande:}}
+                \emph{diverge} — el error explota (caos)
+        \end{itemize}
+      \end{alertbox}
+      \vspace{3pt}
+      \begin{ideabox}[Analogía exacta]
+        \small
+        \begin{tabular}{@{}ll@{}}
+          \textbf{ML} & \textbf{Logístico} \\
+          \midrule
+          $\eta$ & $r$ \\
+          convergencia & punto fijo \\
+          divergencia & caos \\
+        \end{tabular}
+      \end{ideabox}
+
+    \column{0.62\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{learning_rates}\\
+        \tiny Tres curvas de entrenamiento con distinto $\eta$.
+        El comportamiento replica exactamente el mapa logístico.
+      \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Machine Learning: del código al sistema dinámico}
+  \begin{columns}[T]
+    \column{0.99\textwidth}
+      \begin{center}
+        \includegraphics[width=0.95\linewidth]{nn_code_output}\\
+        \tiny Izquierda: código Python de una red mínima (regresión logística).
+        Derecha: curvas de pérdida reales generadas al ejecutarlo —
+        tres aprendizajes radicalmente distintos con un solo parámetro diferente: $\eta$.
+      \end{center}
+  \end{columns}
+  \vspace{-2pt}
+  \begin{ideabox}[Conclusión]
+    \small Cambiar $\eta$ de 0.001 a 2.0 transforma el sistema
+    de convergencia lenta → convergencia óptima → divergencia caótica.
+    El comportamiento es \textbf{idéntico} al cambio de $r$ en el mapa logístico.
+  \end{ideabox}
+\end{frame}
+
+% ══════════════════════════════════════════
+% BLOQUE 4 — CRIPTOGRAFÍA
+% ══════════════════════════════════════════
+\subsection{Criptografía}
+
+\begin{frame}{Criptografía: el caos como escudo — ElGamal}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{ideabox}[Idea intuitiva: logaritmo discreto]
+        \small
+        Dado $g$ y un primo $p$, calcular $g^k \bmod p$
+        es \textbf{fácil} (milisegundos).\\[3pt]
+        Pero ver el resultado y \emph{adivinar} $k$
+        es \textbf{computacionalmente imposible}
+        (años con supercomputadoras).
+      \end{ideabox}
+      \vspace{3pt}
+      \begin{alertbox}[Conexión con sistemas dinámicos]
+        \small
+        Iterar $g^k \bmod p$ es como el mapa logístico ($r=3.9$):
+        \begin{itemize}\setlength\itemsep{1pt}
+          \item $k$ (la llave) = condición inicial secreta
+          \item Resultado parece \emph{aleatorio} sin $k$
+          \item Cambiar $k$ por 1 cambia todo el resultado
+        \end{itemize}
+        Así funciona \textbf{ElGamal} y la familia de llave pública.
+      \end{alertbox}
+
+    \column{0.58\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{crypto_elgamal}\\
+        \tiny $g^k \bmod 23$: parece aleatorio aunque es determinista.
+        Secuencia predecible vs.\ caótica (mapa logístico $r=3.99$).
+      \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Criptografía: cifrado caótico con el mapa logístico}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{ideabox}[Cifrado de flujo caótico]
+        \small
+        \begin{enumerate}\setlength\itemsep{2pt}
+          \item Acuerda con tu receptor $x_0 \in (0,1)$ (secreto)
+          \item Itera $x_{n+1} = 3.9999\,x_n(1-x_n)$
+          \item Usa los bits como clave
+          \item Cifra: mensaje $\oplus$ clave
+        \end{enumerate}
+      \end{ideabox}
+      \vspace{3pt}
+      \begin{alertbox}[¿Por qué es seguro?]
+        \small
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item Cambiar $x_0$ en $10^{-15}$ produce
+                una clave completamente diferente
+          \item La frontera del caos (Julia/Mandelbrot)
+                \emph{es} la frontera de la seguridad
+        \end{itemize}
+      \end{alertbox}
+
+    \column{0.58\textwidth}
+      \begin{center}
+        \includegraphics[width=0.97\linewidth]{crypto_chaos_cipher}\\
+        \tiny Original → clave caótica → cifrado (XOR).
+        Sin $x_0$, el resultado es indistinguible de ruido.
+      \end{center}
+  \end{columns}
+\end{frame}
+
+% ══════════════════════════════════════════
+% BLOQUE 5 — INGENIERÍA ELÉCTRICA
+% ══════════════════════════════════════════
+\subsection{Ingeniería Eléctrica: el Apagón de 2003}
+
+\begin{frame}{El gran apagón de Norteamérica — 14 agosto 2003}
+  \begin{center}
+    \includegraphics[width=0.82\linewidth]{blackout_map}
+  \end{center}
+  \vspace{-4pt}
+  \begin{center}
+    \small\textcolor{darkgray}{%
+      55 millones de personas sin electricidad en EE.UU.\ y Canadá
+      — en menos de 2 horas}
+  \end{center}
+\end{frame}
+
+\begin{frame}{El apagón de 2003: la secuencia de fallas}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{alertbox}[Lo que ocurrió — línea de tiempo]
+        \small
+        \begin{enumerate}\setlength\itemsep{2pt}
+          \item \textbf{14:14 h} — Línea en Ohio se apaga
+                (sobrecalentamiento, error en software SCADA)
+          \item Operadores \emph{no son alertados} del problema
+          \item Tres líneas más caen en horas siguientes
+          \item \textbf{16:06 h} — Línea Sammis-Star falla:
+                \textbf{punto de no retorno}
+          \item \textbf{16:10 h} — Cascada imparable:
+                256 plantas apagadas en 2 minutos
+          \item \textbf{Resultado:} 55 millones sin luz,
+                pérdidas de US\$6.000 millones
+        \end{enumerate}
+      \end{alertbox}
+
+    \column{0.50\textwidth}
+      \begin{center}
+        \includegraphics[width=\linewidth]{blackout_cascade}
+      \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{El apagón de 2003: la explicación matemática}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \begin{ideabox}[La red eléctrica como sistema dinámico]
+        La red eléctrica es un sistema dinámico complejo con millones
+        de nodos acoplados.\\[6pt]
+        Las cuatro fallas sucesivas \textbf{empujaron el parámetro
+        de carga} más allá del \textbf{punto de bifurcación}
+        — exactamente lo que la Persona 2 explicó sobre puntos críticos.\\[6pt]
+        Una vez cruzado ese umbral, el sistema pasó de estado estable
+        a colapso total de forma \emph{súbita e irreversible}.
+        No hubo forma de frenar la cascada.
+      \end{ideabox}
+
+    \column{0.46\textwidth}
+      \begin{alertbox}[La lección]
+        \small
+        \begin{itemize}\setlength\itemsep{3pt}
+          \item Los sistemas de infraestructura \textbf{tienen puntos de bifurcación}
+          \item Pequeñas fallas locales pueden cruzarlos
+          \item Monitorear el parámetro de carga \emph{antes} del umbral
+                es la única defensa
+          \item Hoy las redes eléctricas modernas usan
+                \textbf{teoría de sistemas dinámicos} para detección temprana
+        \end{itemize}
+      \end{alertbox}
+  \end{columns}
+\end{frame}
+
+% ════════════════════════════════════════════════════════════
+%  CONCLUSIONES
+% ════════════════════════════════════════════════════════════
+\section{Conclusiones}
+
+\begin{frame}{Conclusiones: el mapa logístico en el mundo real}
+  \begin{center}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Aplicación} & \textbf{Parámetro $r$} & \textbf{Comportamiento caótico} \\
+    \midrule
+    Epidemias    & Número $R_0$       & Oleadas pandémicas              \\
+    Finanzas     & VIX (volatilidad)  & Crashes y burbujas              \\
+    ML           & Learning rate $\eta$ & Divergencia del entrenamiento \\
+    Criptografía & Condición inicial $x_0$ & Clave imposible de adivinar  \\
+    Red eléctrica & Carga de red      & Colapso en cascada              \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{6pt}
+  \begin{successbox}[Idea unificadora]
+    Una sola ecuación —\, el \textbf{mapa logístico} —\, captura la esencia
+    de fenómenos radicalmente distintos.
+    La matemática de los sistemas dinámicos no es teoría abstracta:
+    \emph{es el lenguaje con que se escriben las crisis, los aprendizajes y las claves del mundo real.}
+  \end{successbox}
+\end{frame}
+
+\begin{frame}[plain]
+  \begin{center}
+    \vspace{1.5cm}
+    {\usebeamercolor[fg]{structure}\Huge\bfseries ¡Gracias!}\\[1cm]
+    {\Large Preguntas / Discusión}\\[1.5cm]
+    \small
+    \begin{tabular}{ll}
+      \faIcon{user} Persona 1 & Historia y Fundamentos \\
+      \faIcon{user} Persona 2 & Caos y Bifurcaciones \\
+      \faIcon{user} Persona 3 & Conjuntos de Julia y Mandelbrot \\
+      \faIcon{user} Persona 4 & Aplicaciones Reales \\
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\end{document}
